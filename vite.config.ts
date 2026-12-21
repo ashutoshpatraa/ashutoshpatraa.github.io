@@ -16,17 +16,14 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     sourcemap: false,
-    // Chunk Three.js and animation libraries separately for better caching
     rollupOptions: {
       output: {
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
-          'vendor-three': ['three', '@react-three/fiber', '@react-three/drei'],
-          'vendor-anim': ['framer-motion', 'gsap'],
+          'vendor-anim': ['gsap'],
         },
       },
     },
-    // Warn on chunks > 600kb
     chunkSizeWarningLimit: 600,
   },
   server: {
