@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#101010" />
+  <rect x="4" y="4" width="56" height="56" stroke="#F2EFE6" stroke-opacity="0.2" stroke-width="1" />
+  <path d="M12 12H18M12 12V18M52 12H46M52 12V18M12 52H18M12 52V46M52 52H46M52 52V46" stroke="#D10D2F" stroke-width="1.5" />
+  <text x="32" y="42" text-anchor="middle" fill="#F2EFE6" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="26" letter-spacing="-1">AP</text>
+  <rect x="14" y="47" width="36" height="3" fill="#D10D2F" />
+</svg>
