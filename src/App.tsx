@@ -1,57 +1,67 @@
-import { useState } from 'react'
-import CustomCursor from './components/ui/CustomCursor'
-import LoadingScreen from './components/ui/LoadingScreen'
-import Navbar from './components/Navbar/Navbar'
-import HeroSection from './components/Hero/HeroSection'
-import AboutSection from './components/About/AboutSection'
-import SkillsSection from './components/Skills/SkillsSection'
-import ProjectsSection from './components/Projects/ProjectsSection'
-import TimelineSection from './components/Timeline/TimelineSection'
-import GithubSection from './components/Github/GithubSection'
-import ContactSection from './components/Contact/ContactSection'
-import Footer from './components/layout/Footer'
+import { useEffect, useState } from 'react'
+import { FEATURED_PROJECTS, type FeaturedProject } from './data/portfolioData'
+import { PaperTexture } from './components/EditorialPrimitives'
+import ArchiveNavigation from './components/ArchiveNavigation'
+import EditorialHero from './components/EditorialHero'
+import ProjectSpread from './components/ProjectSpread'
+import ProjectCaseStudy from './components/ProjectCaseStudy'
+import AboutFeature from './components/AboutFeature'
+import TechnicalIndex from './components/TechnicalIndex'
+import DeveloperArchive from './components/DeveloperArchive'
+import ContactSpread from './components/ContactSpread'
+import FooterColophon from './components/FooterColophon'
 
 export default function App() {
-  const [isLoaded, setIsLoaded] = useState(false)
+  const [activeProject, setActiveProject] = useState<FeaturedProject | null>(null)
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash
+      if (hash.startsWith('#project/')) {
+        const id = hash.replace('#project/', '')
+        const match = FEATURED_PROJECTS.find((p) => p.id === id) || null
+        setActiveProject(match)
+      } else {
+        setActiveProject(null)
+      }
+    }
+    syncFromHash()
+    window.addEventListener('hashchange', syncFromHash)
+    return () => window.removeEventListener('hashchange', syncFromHash)
+  }, [])
+
+  const openCaseStudy = (project: FeaturedProject) => {
+    setActiveProject(project)
+    window.history.replaceState(null, '', `#project/${project.id}`)
+  }
+
+  const closeCaseStudy = () => {
+    setActiveProject(null)
+    window.history.replaceState(null, '', '#work')
+  }
 
   return (
     <>
-      {/* Subtle film grain overlay */}
-      <div className="noise-overlay" aria-hidden="true" />
+      <PaperTexture />
 
-      {/* Loading screen — shown until isLoaded */}
-      {!isLoaded && <LoadingScreen onComplete={() => setIsLoaded(true)} />}
-
-      {/* Custom cursor (desktop only) */}
-      <CustomCursor />
-
-      {/* Skip to content (accessibility) */}
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
-      {/* Main site */}
-      <div
-        style={{
-          opacity: isLoaded ? 1 : 0,
-          transition: 'opacity 0.6s ease',
-          pointerEvents: isLoaded ? 'auto' : 'none',
-        }}
-      >
-        <Navbar />
+      <ArchiveNavigation />
 
-        <main id="main-content">
-          <HeroSection />
-          <AboutSection />
-          <SkillsSection />
-          <ProjectsSection />
-          <GithubSection />
-          <TimelineSection />
-          <ContactSection />
-        </main>
+      <main id="main-content">
+        <EditorialHero />
+        <ProjectSpread onSelectCaseStudy={openCaseStudy} />
+        <AboutFeature />
+        <TechnicalIndex />
+        <DeveloperArchive />
+        <ContactSpread />
+      </main>
 
-        <Footer />
-      </div>
+      <FooterColophon />
+
+      <ProjectCaseStudy project={activeProject} onClose={closeCaseStudy} />
     </>
   )
 }
