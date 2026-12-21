@@ -1,45 +1,17 @@
-# Ashutosh Patra | Developer Portfolio
+# Ashutosh Patra — Developer Portfolio
 
-A premium, interactive, 3D portfolio built with **Vite, React, TypeScript, Three.js, Framer Motion, and GSAP**.
+Personal developer portfolio built with **React, TypeScript, Vite, Tailwind CSS, and GSAP**, hosted on **GitHub Pages** at [ashutoshpatra.tech](https://ashutoshpatra.tech).
 
-🌐 **Live Website:** [ashutoshpatra.tech](https://ashutoshpatra.tech)
+## Stack
+- **Frontend:** React 18, TypeScript, Vite 5 (`base: './'`)
+- **Styling & Typography:** Tailwind CSS + self-hosted `@fontsource` WOFF2 fonts (`Zen Dots`, `Yuji Boku`, `Rock Salt`, `Space Grotesk`, `IBM Plex Mono`, `Instrument Serif`)
+- **Motion:** GSAP + ScrollTrigger with `prefers-reduced-motion` support
+- **Deployment:** GitHub Actions (`.github/workflows/deploy.yml`) to GitHub Pages (`CNAME`: `ashutoshpatra.tech`)
 
-
-
-## 🛠️ Tech Stack
-
-- **Framework:** React + TypeScript via Vite
-- **Styling:** Vanilla CSS (CSS Variables for themes) + TailwindCSS for utility classes
-- **3D Graphics:** Three.js + React Three Fiber + Drei
-- **Animations:** Framer Motion (Page transitions, scroll effects) + GSAP (Loading sequences)
-- **Deployment:** GitHub Pages (via GitHub Actions)
-
-## 🚀 Key Features
-
-- **High-Performance 3D Scene:** Adaptive particle system that scales down on lower-end devices to ensure smooth 60fps.
-- **Glassmorphism UI:** Translucent frosted-glass aesthetic applied dynamically across the website.
-- **Custom Mouse Physics:** The website incorporates a custom lagging cursor ring, and parallax effects applied on scroll and hover.
-- **Component-Driven Architecture:** Clean codebase organized by modular sections and reusable hooks.
-
-## 💻 Local Development
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/ashutoshpatraa/ashutoshpatraa.github.io.git
-   cd ashutoshpatraa.github.io
-   ```
-2. **Install dependencies:**
-   ```bash
-   npm install --legacy-peer-deps
-   ```
-3. **Run the local dev server:**
-   ```bash
-   npm run dev
-   ```
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
-
-## 📜 License
-This project is open-source and available under the [MIT License](LICENSE).
+## Local Development
+```bash
+npm ci
+npm run dev
+npm run build
+npm run preview
+```
